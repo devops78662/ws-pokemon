@@ -1,0 +1,34 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://example.com/wspokemon"
+           xmlns:tns="http://example.com/wspokemon"
+           elementFormDefault="qualified">
+
+  <xs:complexType name="PokemonNameRequest">
+    <xs:sequence>
+      <xs:element name="name" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:element name="getAbilitiesRequest" type="tns:PokemonNameRequest"/>
+  <xs:element name="getBaseExperienceRequest" type="tns:PokemonNameRequest"/>
+  <xs:element name="getHeldItemsRequest" type="tns:PokemonNameRequest"/>
+  <xs:element name="getIdRequest" type="tns:PokemonNameRequest"/>
+  <xs:element name="getNameRequest" type="tns:PokemonNameRequest"/>
+  <xs:element name="getLocationAreaEncountersRequest" type="tns:PokemonNameRequest"/>
+
+  <xs:element name="getAbilitiesResponse">
+    <xs:complexType><xs:sequence>
+      <xs:element name="abilities" type="xs:string" maxOccurs="unbounded" minOccurs="0"/>
+    </xs:sequence></xs:complexType>
+  </xs:element>
+
+  <xs:element name="getBaseExperienceResponse" type="xs:int"/>
+  <xs:element name="getHeldItemsResponse">
+    <xs:complexType><xs:sequence>
+      <xs:element name="items" type="xs:string" maxOccurs="unbounded" minOccurs="0"/>
+    </xs:sequence></xs:complexType>
+  </xs:element>
+  <xs:element name="getIdResponse" type="xs:int"/>
+  <xs:element name="getNameResponse" type="xs:string"/>
+  <xs:element name="getLocationAreaEncountersResponse" type="xs:string"/>
+</xs:schema>
